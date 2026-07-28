@@ -1,0 +1,15 @@
+<div class="card">
+  <h2>Prediction Result</h2>
+  <p><strong>Prediction:</strong> {{ result.prediction }}</p>
+  <p><strong>Probability:</strong> {{ '%.6f'|format(result.probability) }}</p>
+  <p class="small">{{ result.confidence_note }}</p>
+  <div class="banner">
+    {{ result.disclaimer }}
+  </div>
+
+  <h3>Top SHAP Contributors (Per-Prediction)</h3>
+  <div id="shap-chart" style="height: 420px;" x-data x-init='renderShapChart($el, {{ shap_json | safe }})'></div>
+
+  <h3>Model Metadata</h3>
+  <div class="meta">{{ result.model_metadata }}</div>
+</div>

@@ -1,0 +1,43 @@
+{
+  "model_version": "1.0.0",
+  "model_type": "LogisticRegression",
+  "model_choice_rationale": "Selected over XGBoost/RandomForest based on LODO-CV comparison (notebook 04: best mean AUC 0.64 vs XGBoost 0.61, RF 0.57) and hyperparameter sensitivity analysis (notebook 04b: extensive tuning of tree models did not improve outer-fold AUC and produced large overfit gaps, 0.29-0.36).",
+  "training_data": {
+    "accessions": [
+      "ST001516",
+      "ST001517"
+    ],
+    "source": "Metabolomics Workbench",
+    "n_samples_pooled": 305,
+    "n_infected": 153,
+    "n_non_infected": 152,
+    "disease": "malaria (Plasmodium infection)",
+    "note": "African cohorts. NOT Indonesian data. Phase 1 proof-of-concept for a future Giardia (Phase 2) pipeline."
+  },
+  "n_features_used": 11,
+  "feature_list": [
+    "2-hydroxyglutarate",
+    "3-ureidopropionate",
+    "biliverdin",
+    "glycylvaline",
+    "isocitrate",
+    "kynurenine",
+    "palmitoylcarnitine (C16)",
+    "phenylalanine",
+    "retinol (Vitamin A)",
+    "sphingosine 1-phosphate",
+    "taurine"
+  ],
+  "honest_performance": {
+    "note": "These are the ONLY performance numbers that should be shown to users. They come from Leave-One-Dataset-Out cross-validation (LODO-CV) on the two source cohorts, held out one at a time -- NOT this final model's training accuracy, which is not a generalisation estimate.",
+    "lodo_cv_folds": 2,
+    "auc_range": [
+      0.5,
+      0.7
+    ],
+    "logistic_regression_mean_auc": 0.642,
+    "caveat": "Both source cohorts are from the same research group -- this is closer to cross-batch than cross-population validation. Hyperparameter sensitivity analysis (150-trial search) confirmed this AUC range is the likely ceiling for this data, not an artifact of under-tuning."
+  },
+  "disclaimer": "Research demonstration only. NOT a diagnostic tool. Not validated on an independent population.",
+  "training_random_seed": 42
+}

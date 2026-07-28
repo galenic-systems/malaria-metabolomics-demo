@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Malaria Metabolomics Demo</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <script src="/static/charts.js"></script>
+</head>
+<body>
+  <div class="container" x-data="{ mode: 'csv' }">
+    <div class="banner">
+      <strong>Research demonstration only.</strong>
+      Not a medical diagnostic. Not validated on an independent population.
+    </div>
+
+    <h1>Malaria Metabolomics Pipeline Demo</h1>
+    <p class="small">Transparent, explainable research proof-of-concept.</p>
+
+    <div class="card row">
+      <button type="button" @click="mode = 'csv'">CSV Upload</button>
+      <button type="button" @click="mode = 'manual'">Manual 11-Feature Entry</button>
+      <a href="/insights">Model Insights</a>
+    </div>
+
+    <div class="card" x-show="mode === 'csv'">
+      <h2>Predict From CSV</h2>
+      <form hx-post="/predict-csv" hx-encoding="multipart/form-data" hx-target="#result" hx-swap="innerHTML">
+        <input type="file" name="file" accept=".csv" required />
+        <button type="submit">Run Prediction</button>
+      </form>
+    </div>
+
+    <div class="card" x-show="mode === 'manual'">
+      <h2>Manual Entry</h2>
+      <p class="small">Enter the 11 required metabolites and run prediction.</p>
+      <form hx-post="/predict-form" hx-target="#result" hx-swap="innerHTML">
+        {% for feature in feature_contract %}
+        <label>{{ feature }}</label>
+        <input type="number" step="any" name="{{ feature }}" required />
+        {% endfor %}
+        <button type="submit">Run Prediction</button>
+      </form>
+    </div>
+
+    <div id="result"></div>
+  </div>
+</body>
+</html>

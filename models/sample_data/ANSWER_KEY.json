@@ -1,0 +1,38 @@
+[
+  {
+    "file_prefix": "sample_1_confident_infected",
+    "source_dataset": "ST001516",
+    "source_sample_id": "PAG161_Inf",
+    "true_label": "infected",
+    "expected_predicted_probability": 0.999999,
+    "expected_prediction": "infected",
+    "model_correct": true
+  },
+  {
+    "file_prefix": "sample_2_confident_noninfected",
+    "source_dataset": "ST001516",
+    "source_sample_id": "PAG163_NonInf",
+    "true_label": "non-infected",
+    "expected_predicted_probability": 0.000232,
+    "expected_prediction": "non-infected",
+    "model_correct": true
+  },
+  {
+    "file_prefix": "sample_3_ambiguous_true_infected",
+    "source_dataset": "ST001517",
+    "source_sample_id": "PAM268_Inf",
+    "true_label": "infected",
+    "expected_predicted_probability": 0.505032,
+    "expected_prediction": "infected",
+    "model_correct": true
+  },
+  {
+    "file_prefix": "sample_4_ambiguous_true_noninfected",
+    "source_dataset": "ST001517",
+    "source_sample_id": "PAM332_NonInf",
+    "true_label": "non-infected",
+    "expected_predicted_probability": 0.501018,
+    "expected_prediction": "infected",
+    "model_correct": false
+  }
+]
