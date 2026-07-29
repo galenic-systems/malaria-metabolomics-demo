@@ -20,6 +20,11 @@
     <p class="small">Independent of any single prediction.</p>
 
     <div class="card">
+      <p class="small">
+        Bar length = overall importance (mean absolute value across 305 training samples).<br>
+        <span style="color:#c0392b; font-weight:bold;">■ Red</span> — model associates higher values of this metabolite with <strong>increased</strong> infection probability.<br>
+        <span style="color:#1f77b4; font-weight:bold;">■ Blue</span> — model associates higher values of this metabolite with <strong>decreased</strong> infection probability.
+      </p>
       <div id="global-chart" style="height: 480px;" x-data x-init='renderGlobalChart($el, {{ features_json | safe }})'></div>
     </div>
 

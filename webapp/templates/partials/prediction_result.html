@@ -8,7 +8,32 @@
   </div>
 
   <h3>Top SHAP Contributors (Per-Prediction)</h3>
+  <p class="small">
+    Bar length = contribution magnitude for this sample.<br>
+    <span style="color:#c0392b; font-weight:bold;">&#9632; Red</span> — this metabolite pushed the prediction <strong>toward infected</strong>.<br>
+    <span style="color:#1f77b4; font-weight:bold;">&#9632; Blue</span> — this metabolite pushed the prediction <strong>toward non-infected</strong>.
+  </p>
   <div id="shap-chart" style="height: 420px;" x-data x-init='renderShapChart($el, {{ shap_json | safe }})'></div>
+
+  {% if input_values %}
+  <h3>Input Values Used</h3>
+  <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+    <thead>
+      <tr>
+        <th style="text-align:left; border-bottom:1px solid #ccc; padding:4px 8px;">Metabolite</th>
+        <th style="text-align:right; border-bottom:1px solid #ccc; padding:4px 8px;">Raw Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for name, val in input_values.items() %}
+      <tr>
+        <td style="padding:3px 8px;">{{ name }}</td>
+        <td style="text-align:right; padding:3px 8px; font-family:monospace;">{{ '%.4g'|format(val|float) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
 
   <h3>Model Metadata</h3>
   <div class="meta">{{ result.model_metadata }}</div>

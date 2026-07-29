@@ -128,6 +128,7 @@ async def predict_csv(request: Request, file: UploadFile = File(...)):
 
     sample = df.iloc[0].to_dict()
     response = _predict_from_mapping(sample)
+    feature_contract = app.state.loaded.artifact["feature_contract"]
 
     return templates.TemplateResponse(
         request,
@@ -136,6 +137,7 @@ async def predict_csv(request: Request, file: UploadFile = File(...)):
             "result": response,
             "metadata": app.state.loaded.metadata,
             "shap_json": json.dumps(response["explanation"]["top_contributors"]),
+            "input_values": {f: sample[f] for f in feature_contract if f in sample},
         },
     )
 
@@ -145,6 +147,7 @@ async def predict_form(request: Request):
     form = await request.form()
     sample = {k: v for k, v in form.items()}
     response = _predict_from_mapping(sample)
+    feature_contract = app.state.loaded.artifact["feature_contract"]
     return templates.TemplateResponse(
         request,
         "partials/prediction_result.html",
@@ -152,6 +155,7 @@ async def predict_form(request: Request):
             "result": response,
             "metadata": app.state.loaded.metadata,
             "shap_json": json.dumps(response["explanation"]["top_contributors"]),
+            "input_values": {f: sample[f] for f in feature_contract if f in sample},
         },
     )
 
