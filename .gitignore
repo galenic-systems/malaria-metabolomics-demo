@@ -67,3 +67,6 @@ logs/
 
 # Graphify output
 graphify-out/
+
+# Documents for manuscript
+references/
